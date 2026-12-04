@@ -10,6 +10,11 @@ updates:
         patterns:
           - "@angular/*"
           - "angular-eslint"
+      # vitest and @vitest/coverage-v8 share a peer version; bumping one alone fails npm ci.
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
     ignore:
       # Angular 22 accepts TypeScript >=6.0 <6.1 only; newer TypeScript lines
       # are taken together with the Angular release that supports them.
@@ -49,8 +54,24 @@ updates:
       - /services/scoring
     schedule:
       interval: weekly
+    ignore:
+      # Runtime lines change only through a planned upgrade, not an automated bump.
+      # Node stays on an LTS line.
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
+      # A new Python minor line (3.x) is a runtime upgrade for the scoring service.
+      - dependency-name: python
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
   # Images of the compose files (PostgreSQL, Mailpit), pinned the same way.
   - package-ecosystem: docker-compose
     directory: /infra
     schedule:
       interval: weekly
+    ignore:
+      # A PostgreSQL major upgrade needs pg_upgrade or dump/restore of existing volumes.
+      - dependency-name: postgres
+        update-types:
+          - version-update:semver-major
