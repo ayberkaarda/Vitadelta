@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Stateless scoring service for Vitadelta"
 requires-python = "==3.14.*"
 dependencies = [
-    "fastapi==0.165.0",
+    "fastapi==0.165.1",
     "pydantic==2.14.4",
     "uvicorn==0.55.0",
 ]
