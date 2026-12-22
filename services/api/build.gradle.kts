@@ -72,7 +72,7 @@ dependencies {
     scoringClient.implementationConfigurationName("org.springframework.boot:spring-boot-starter-webmvc")
     scoringClient.implementationConfigurationName("org.springframework.boot:spring-boot-starter-validation")
     implementation(scoringClient.output)
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.2.1")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.3.0")
     implementation("io.github.resilience4j:resilience4j-spring-boot4:2.4.0")
     testImplementation("org.wiremock:wiremock-standalone:4.0.0-beta.44")
     testImplementation("org.testcontainers:testcontainers")
