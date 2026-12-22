@@ -74,7 +74,7 @@ dependencies {
     implementation(scoringClient.output)
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.2.1")
     implementation("io.github.resilience4j:resilience4j-spring-boot4:2.4.0")
-    testImplementation("org.wiremock:wiremock-standalone:4.0.0-beta.44")
+    testImplementation("org.wiremock:wiremock-standalone:4.0.0-beta.47")
     testImplementation("org.testcontainers:testcontainers")
 }
 
